@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBO Burger simulator</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --page: #eef0ee; --panel: #fbfcfb; --text: #1d2421; --quiet: #5c6762; --line: #cfd6d2; --accent: #a8321f; --on-accent: #fff;
+    --left: #1f6fb2; --right: #b5541c; --field: #fff;
+}
+@media (prefers-color-scheme: dark) {
+    :root { --page: #161a18; --panel: #1f2522; --text: #e6ebe8; --quiet: #9aa6a0; --line: #38413d; --accent: #e0694f; --on-accent: #1a0e0b;
+        --left: #3d8fd1; --right: #cf6f33; --field: #171c1a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+h1 { font-size: 17px; margin: 0 10px 4px 0; }
+h2 { font-size: 13px; margin: 0 0 8px; }
+label { color: var(--quiet); font-size: 12px; }
+header label { display: grid; gap: 2px; }
+select, input, button { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; min-width: 0; }
+button { cursor: pointer; }
+button:hover { border-color: var(--quiet); }
+button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; padding: 12px 14px; align-items: start; }
+#stage { position: sticky; top: 12px; }
+#arena { display: block; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 5px; touch-action: none; cursor: grab; }
+#arena.drawing { cursor: crosshair; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+.tools output { margin-left: auto; color: var(--quiet); font-variant-numeric: tabular-nums; }
+#message { min-height: 1.5em; margin: 8px 0 0; color: var(--quiet); }
+#message.problem { color: var(--accent); font-weight: 600; }
+aside > section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+.face { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; gap: 4px; color: var(--quiet); font-size: 12px; }
+.led { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); }
+.led.on.red { background: #f4412c; box-shadow: 0 0 9px #f4412c; }
+.led.on.blue { background: #2f7df6; box-shadow: 0 0 9px #2f7df6; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.keys button { padding: 9px 0; font-weight: 600; touch-action: none; user-select: none; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td { padding: 1px 0; }
+td:nth-child(2) { width: 45%; }
+td:last-child { text-align: right; width: 4em; }
+meter { width: 100%; height: 9px; }
+#chart { width: 100%; height: 84px; display: block; }
+.legend { color: var(--quiet); font-size: 12px; margin: 4px 0 0; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; } .legend .l { background: var(--left); } .legend .r { background: var(--right); }
+#serial { height: 92px; overflow: auto; margin: 0 0 6px; padding: 6px 8px; background: var(--field); border: 1px solid var(--line); border-radius: 5px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.4 ui-monospace, Consolas, monospace; }
+form { display: flex; gap: 6px; } form input { flex: 1; }
+.grid { display: grid; grid-template-columns: 1fr 84px; gap: 5px 8px; align-items: center; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+details p, details ul { color: var(--quiet); font-size: 13px; margin: 8px 0; } details ul { padding-left: 18px; }
+details[open] summary { margin-bottom: 8px; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } #stage { position: static; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>NIBO Burger simulator</h1>
+    <label>Program <select id="program"></select></label>
+    <button id="open" type="button">Open HEX file</button><input id="file" type="file" accept=".hex" hidden>
+    <label>World <select id="world"></select></label>
+    <label>Speed <select id="speed"><option value="0.25">0.25 x</option><option value="1" selected>1 x</option><option value="2">2 x</option><option value="4">4 x</option><option value="50">Maximum</option></select></label>
+    <button id="pause" type="button" aria-pressed="false">Pause</button>
+    <button id="reset" type="button">Reset</button>
+</header>
+<main>
+    <div id="stage">
+        <div class="tools" role="group" aria-label="Tool for the mouse">
+            <button type="button" data-tool="move" aria-pressed="true">Move robot</button>
+            <button type="button" data-tool="line" aria-pressed="false">Draw line</button>
+            <button type="button" data-tool="erase" aria-pressed="false">Erase line</button>
+            <button type="button" data-tool="box" aria-pressed="false">Add box</button>
+            <button type="button" id="turnLeft" title="Turn the robot by 15 degrees to the left">Turn left</button>
+            <button type="button" id="turnRight" title="Turn the robot by 15 degrees to the right">Turn right</button>
+            <button type="button" id="clear">Clear trail</button>
+            <output id="clock"></output>
+        </div>
+        <canvas id="arena" tabindex="0" aria-label="Floor with the robot"></canvas>
+        <p id="message" role="status"></p>
+    </div>
+    <aside>
+        <section>
+            <h2 id="name">Robot</h2>
+            <div class="face" id="leds"></div>
+            <div class="keys" id="keys"></div>
+            <p class="legend">Hold a button with the mouse or the keys 1, 2 and 3.</p>
+        </section>
+        <section>
+            <h2>Wheels</h2>
+            <canvas id="chart" aria-label="Speed of both wheels during the last ten seconds"></canvas>
+            <p class="legend"><i class="l"></i> Left <span id="speedLeft"></span>, <i class="r"></i> right <span id="speedRight"></span> mm/s. The last 10 s, from -170 to 170.</p>
+        </section>
+        <section>
+            <h2>Sensors, reflected light</h2>
+            <table id="sensors"></table>
+        </section>
+        <section>
+            <h2>Serial port (X13)</h2>
+            <pre id="serial" tabindex="0"></pre>
+            <form id="send"><input id="text" aria-label="Text to send" autocomplete="off"><button>Send</button></form>
+        </section>
+        <section>
+            <details>
+                <summary>Test situations</summary>
+                <div class="row">
+                    <button type="button" id="holdLeft" aria-pressed="false">Block left wheel</button>
+                    <button type="button" id="holdRight" aria-pressed="false">Block right wheel</button>
+                    <button type="button" id="lift" aria-pressed="false">Lift robot</button>
+                    <button type="button" id="second" aria-pressed="false">Second robot</button>
+                </div>
+                <p>The second robot runs the same program. Click a robot to see its LEDs and to use its buttons.</p>
+                <button type="button" id="picture">Load picture as floor</button><input id="pictureFile" type="file" accept="image/*" hidden>
+            </details>
+        </section>
+        <section>
+            <details>
+                <summary>Robot model</summary>
+                <p>These values are assumptions. Replace them with the measurements in the report of the RobotTest example.</p>
+                <div class="grid" id="model"></div>
+            </details>
+        </section>
+        <section>
+            <details>
+                <summary>EEPROM and memory</summary>
+                <p id="memory"></p>
+                <div class="row">
+                    <button type="button" id="saveEeprom">Save EEPROM</button>
+                    <button type="button" id="loadEeprom">Load EEPROM</button><input id="eepromFile" type="file" hidden>
+                    <button type="button" id="eraseEeprom">Erase EEPROM</button>
+                </div>
+                <p>Calibrations, results and recordings stay in the EEPROM when you load another program. Save it and use the PC tool:<br><code>python nibo_results.py report --dump eeprom.bin</code></p>
+            </details>
+        </section>
+        <section>
+            <details>
+                <summary>Your own sketch</summary>
+                <ul>
+                    <li>In the Arduino IDE choose <b>Sketch &gt; Export Compiled Binary</b>.</li>
+                    <li>Drop the file ending in <code>.ino.hex</code> onto this page.</li>
+                    <li>The page runs the same machine code as the robot and counts its clock cycles.</li>
+                    <li>Motors, floor and sensors are simple models. A program that works here still needs a test on the robot, first with the wheels lifted.</li>
+                </ul>
+            </details>
+        </section>
+    </aside>
+</main>
+<script>/*SCRIPTS*/</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+{
+    "packages":  [
+                     {
+                         "name":  "nibo",
+                         "maintainer":  "Emin (emins1856)",
+                         "websiteURL":  "https://github.com/emins1856/NiboBurgerLibrary",
+                         "email":  "",
+                         "help":  {
+                                      "online":  "https://github.com/emins1856/NiboBurgerLibrary"
+                                  },
+                         "platforms":  [
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "1.0.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLibrary/releases/download/v1.0.0/nibo-avr-1.0.0.zip",
+                                               "archiveFileName":  "nibo-avr-1.0.0.zip",
+                                               "checksum":  "SHA-256:639e5984be393d0b3022b6f7e9901c377f72568cb9a2647472da39308d6883fe",
+                                               "size":  "294259",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.11.2",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.11.2/nibo-avr-0.11.2.zip",
+                                               "archiveFileName":  "nibo-avr-0.11.2.zip",
+                                               "checksum":  "SHA-256:17aaf328741b875165245aafd1f78f26aa97c93a485d469b4c81808d6621d9f1",
+                                               "size":  "292283",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.11.1",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.11.1/nibo-avr-0.11.1.zip",
+                                               "archiveFileName":  "nibo-avr-0.11.1.zip",
+                                               "checksum":  "SHA-256:3eee4b7cd3347c736c988f9da3bddd825fc55f5cee26f5e71e456364ea1e0fde",
+                                               "size":  "291866",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.11.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.11.0/nibo-avr-0.11.0.zip",
+                                               "archiveFileName":  "nibo-avr-0.11.0.zip",
+                                               "checksum":  "SHA-256:25863597627b94468092c01538d9184caf353d69a778c44ddeba0637f8c13b14",
+                                               "size":  "290951",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.10.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.10.0/nibo-avr-0.10.0.zip",
+                                               "archiveFileName":  "nibo-avr-0.10.0.zip",
+                                               "checksum":  "SHA-256:5eec86853dbeb6b167dff542ec3142475a666ad3475c5b5fd6bbb47b82de597a",
+                                               "size":  "283396",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.9.1",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.9.1/nibo-avr-0.9.1.zip",
+                                               "archiveFileName":  "nibo-avr-0.9.1.zip",
+                                               "checksum":  "SHA-256:a9e8aac2e54ac1b2a383ff75e3bb2af4b6696b7872c96751a5b8605351c036d8",
+                                               "size":  "259080",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.9.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.9.0/nibo-avr-0.9.0.zip",
+                                               "archiveFileName":  "nibo-avr-0.9.0.zip",
+                                               "checksum":  "SHA-256:23a7873495df0ff202212d7070b106226c1557ad47f6ea5e63c37bfb9ea4f46b",
+                                               "size":  "258843",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.8.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.8.0/nibo-avr-0.8.0.zip",
+                                               "archiveFileName":  "nibo-avr-0.8.0.zip",
+                                               "checksum":  "SHA-256:d47ec3a1a141d103a859fcc799d3ac620f58c3620b1d65adc4d8026724878f8e",
+                                               "size":  "250205",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.7.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.7.0/nibo-avr-0.7.0.zip",
+                                               "archiveFileName":  "nibo-avr-0.7.0.zip",
+                                               "checksum":  "SHA-256:6176fbe77c8c4e083ed7480c8ae8cbc74330cf36822836102b24f9591798bdc1",
+                                               "size":  "224551",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.6.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.6.0/nibo-avr-0.6.0.zip",
+                                               "archiveFileName":  "nibo-avr-0.6.0.zip",
+                                               "checksum":  "SHA-256:b744ab91527a1913737f77b548b7d97a1d12d32eb39991625489c8f580d0a038",
+                                               "size":  "203662",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           },
+                                           {
+                                               "name":  "NIBO Burger Boards",
+                                               "architecture":  "avr",
+                                               "version":  "0.5.0",
+                                               "category":  "Contributed",
+                                               "help":  {
+                                                            "online":  "https://github.com/emins1856/NiboBurgerLibrary/issues"
+                                                        },
+                                               "url":  "https://github.com/emins1856/NiboBurgerLib/releases/download/v0.5.0/nibo-avr-0.5.0.zip",
+                                               "archiveFileName":  "nibo-avr-0.5.0.zip",
+                                               "checksum":  "SHA-256:85e0987cea5b79fa79834ef8b96b247f7b64d8d399399479b98888ebb32ba2b7",
+                                               "size":  "195150",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "NIBO Burger (ATmega16A, 15 MHz)"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avr-gcc",
+                                                                             "version":  "7.3.0-atmel3.6.1-arduino7"
+                                                                         },
+                                                                         {
+                                                                             "packager":  "arduino",
+                                                                             "name":  "avrdude",
+                                                                             "version":  "6.3.0-arduino17"
+                                                                         }
+                                                                     ]
+                                           }
+                                       ],
+                         "tools":  [
+
+                                   ]
+                     }
+                 ]
+}
